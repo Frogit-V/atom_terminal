@@ -727,18 +727,21 @@ const sections: Section[] = [
 export default function App() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeFilter, setActiveFilter] = useState("ВСЕ");
-  const [animationKey, setAnimationKey] = useState(0);
+  const [sectionAnimKey, setSectionAnimKey] = useState(0);
+  const [filterAnimKey, setFilterAnimKey] = useState(0);
   const activeSection = sections[activeIndex];
 
   function selectSection(index: number) {
     setActiveIndex(index);
     setActiveFilter("ВСЕ");
-    setAnimationKey((key) => key + 1);
+    setSectionAnimKey((key) => key + 1);
+    setFilterAnimKey((key) => key + 1);
   }
 
   function selectFilter(filter: string) {
+    if (filter === activeFilter) return;
     setActiveFilter(filter);
-    setAnimationKey((key) => key + 1);
+    setFilterAnimKey((key) => key + 1);
   }
 
   const visibleEntries =
@@ -794,7 +797,7 @@ export default function App() {
           </nav>
 
           <article
-            key={animationKey}
+            key={sectionAnimKey}
             id="section-panel"
             className="content-panel"
             role="tabpanel"
@@ -865,6 +868,7 @@ export default function App() {
 
             {activeSection.layout === "specs" ? (
               <div
+                key={filterAnimKey}
                 className="reveal specs-scroll"
                 style={{
                   display: "flex",
@@ -878,8 +882,8 @@ export default function App() {
               >
                 {visibleEntries.map((entry, index) => {
                   const orderStyle = {
-                    "--order": index + 3,
-                    "--symbol-order": index + 3,
+                    "--order": index + 1,
+                    "--symbol-order": index + 1,
                   } as React.CSSProperties;
 
                   return (
@@ -1004,30 +1008,30 @@ export default function App() {
                 })}
               </div>
             ) : (
-              <div className="entry-list">
+              <div key={filterAnimKey} className="entry-list">
                 {visibleEntries.map((entry, index) => (
                   <section
                     className="entry reveal"
                     key={entry.heading}
-                    style={{ "--order": index + 3 } as React.CSSProperties}
+                    style={{ "--order": index + 1 } as React.CSSProperties}
                   >
                     <div className="entry-heading">
                       <span
                         className="symbol-glitch"
-                        style={{ "--symbol-order": index + 3 } as React.CSSProperties}
+                        style={{ "--symbol-order": index + 1 } as React.CSSProperties}
                       >
                         0{index + 1}
                       </span>
                       <h2
                         className="symbol-glitch"
-                        style={{ "--symbol-order": index + 3 } as React.CSSProperties}
+                        style={{ "--symbol-order": index + 1 } as React.CSSProperties}
                       >
                         {entry.heading}
                       </h2>
                     </div>
                     <p
                       className="symbol-glitch"
-                      style={{ "--symbol-order": index + 3 } as React.CSSProperties}
+                      style={{ "--symbol-order": index + 1 } as React.CSSProperties}
                     >
                       {entry.body}
                     </p>
