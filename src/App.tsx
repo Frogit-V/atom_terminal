@@ -1348,8 +1348,18 @@ export default function App() {
             width: 100% !important;
             height: auto !important;
           }
+          .spec-card,
+          .spec-card .reveal,
+          .spec-card .symbol-glitch {
+            opacity: 1 !important;
+            animation: none !important;
+            transform: none !important;
+            filter: none !important;
+            clip-path: none !important;
+          }
         }
       `}</style>
+
 
       
       <div className="ambient-grid" aria-hidden="true" />
