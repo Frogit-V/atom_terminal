@@ -726,8 +726,7 @@ const sections: Section[] = [
 
 export default function App() {
 
-
-function ExosuitHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties }) {
+function MitechHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties }) {
   return (
     <div
       className="reveal"
@@ -742,137 +741,329 @@ function ExosuitHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties })
         backgroundColor: "rgba(9, 22, 13, 0.65)",
       }}
     >
-      <div className="symbol-glitch atom-visual-glitch" style={{ ...orderStyle, width: "100%", maxWidth: "480px" }}>
+      <div className="symbol-glitch atom-visual-glitch" style={{ ...orderStyle, width: "100%", maxWidth: "380px" }}>
         <svg
-          viewBox="0 0 480 205"
-          style={{ width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 0 6px rgba(158, 240, 168, 0.22))" }}
+          viewBox="0 0 360 165"
+          style={{ width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 0 6px rgba(158, 240, 168, 0.2))" }}
           fill="none"
         >
-          <defs>
-            <linearGradient id="suitScanLine" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#9ef0a8" stopOpacity="0" />
-              <stop offset="50%" stopColor="#9ef0a8" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#9ef0a8" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
-          <rect x="6" y="6" width="228" height="193" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
-          <text x="14" y="20" fill="#9ef0a8" fontSize="8.5" fontFamily="monospace" opacity="0.85">
-            SUIT // «РАЗВЕДЧИК» [ОБЗОР]
+          <rect x="6" y="6" width="168" height="153" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+          <text x="14" y="19" fill="#9ef0a8" fontSize="8" fontFamily="monospace" opacity="0.8">
+            FRAME // КАРКАС C-8
           </text>
 
-          <g stroke="#9ef0a8" strokeWidth="1.2">
-            <path d="M92 34 C96 29, 118 29, 122 34 L126 42 L88 42 Z" fill="rgba(158, 240, 168, 0.14)" />
-            <line x1="94" y1="36" x2="120" y2="36" strokeOpacity="0.6" />
-            <line x1="92" y1="39" x2="122" y2="39" strokeOpacity="0.6" />
-
-            <path d="M88 42 C72 43, 62 52, 60 66 L55 96 L52 114 L66 116 L71 95 L76 68" fill="rgba(158, 240, 168, 0.08)" />
-            <path d="M59 68 L74 73 L73 77 L58 72 Z" fill="rgba(158, 240, 168, 0.25)" />
-            <path d="M58 76 L73 81 L72 85 L57 80 Z" fill="rgba(158, 240, 168, 0.25)" />
-            <path d="M53 102 L68 104 L67 109 L52 107 Z" fill="rgba(158, 240, 168, 0.2)" />
-            <path d="M52 114 L49 124 L55 128 L63 125 L66 116 Z" fill="rgba(158, 240, 168, 0.18)" />
-
-            <path d="M126 42 C142 43, 150 52, 152 66 L156 96 L158 114 L145 116 L140 95 L136 68" fill="rgba(158, 240, 168, 0.08)" />
-            <path d="M144 102 L157 100 L158 105 L145 107 Z" fill="rgba(158, 240, 168, 0.2)" />
-            <path d="M145 116 L148 125 L155 127 L160 122 L158 114 Z" fill="rgba(158, 240, 168, 0.18)" />
-
-            <path d="M78 42 L134 42 L137 64 L131 102 L81 102 L75 64 Z" fill="rgba(158, 240, 168, 0.07)" />
-            <rect x="81" y="50" width="6" height="8" transform="rotate(-12 81 50)" fill="rgba(158, 240, 168, 0.24)" />
-            <rect x="88" y="49" width="6" height="8" transform="rotate(-12 88 49)" fill="rgba(158, 240, 168, 0.24)" />
-            <rect x="95" y="48" width="6" height="8" transform="rotate(-12 95 48)" fill="rgba(158, 240, 168, 0.24)" />
-
-            <line x1="88" y1="64" x2="128" y2="64" strokeOpacity="0.55" />
-            <line x1="87" y1="71" x2="129" y2="71" strokeOpacity="0.55" />
-            <line x1="87" y1="78" x2="129" y2="78" strokeOpacity="0.55" />
-            <line x1="88" y1="85" x2="128" y2="85" strokeOpacity="0.55" />
-
-            <path d="M81 94 L131 94 L130 103 L82 103 Z" fill="rgba(158, 240, 168, 0.15)" />
-            <circle cx="94" cy="98.5" r="3.5" fill="#09160d" />
-            <circle cx="118" cy="98.5" r="3.5" fill="#09160d" />
-
-            <path d="M81 103 L77 184 L96 184 L103 128 L108 128 L113 184 L132 184 L130 103 Z" fill="rgba(158, 240, 168, 0.06)" />
-            <line x1="80" y1="112" x2="102" y2="112" strokeOpacity="0.45" />
-            <line x1="80" y1="120" x2="102" y2="120" strokeOpacity="0.45" />
-            <line x1="109" y1="112" x2="130" y2="112" strokeOpacity="0.45" />
-            <line x1="109" y1="120" x2="130" y2="120" strokeOpacity="0.45" />
-            <path d="M78 140 L95 140 L94 152 L79 152 Z" fill="rgba(158, 240, 168, 0.2)" />
-            <path d="M112 140 L129 140 L128 152 L113 152 Z" fill="rgba(158, 240, 168, 0.2)" />
+          <g stroke="#9ef0a8" strokeOpacity="0.28" strokeWidth="1" strokeDasharray="2 2">
+            <circle cx="90" cy="36" r="8" />
+            <path d="M72 48 L108 48 L112 88 L68 88 Z" />
+            <path d="M72 88 L70 146 L84 146 L88 102 L92 102 L96 146 L110 146 L108 88" />
           </g>
 
-          <g fill="#9ef0a8">
-            <circle cx="94" cy="98.5" r="1.8">
-              <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite" />
-            </circle>
-            <circle cx="118" cy="98.5" r="1.8">
-              <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite" />
-            </circle>
+          <g stroke="#9ef0a8" strokeWidth="1.4">
+            <rect x="77" y="46" width="26" height="24" rx="2" fill="rgba(158, 240, 168, 0.16)" />
+            <line x1="90" y1="70" x2="90" y2="89" strokeWidth="2.5" strokeDasharray="3 2" />
+            <rect x="68" y="86" width="44" height="5" fill="rgba(158, 240, 168, 0.2)" />
+            <polyline points="77,50 56,62 50,92" fill="none" />
+            <polyline points="103,50 124,62 130,92" fill="none" />
+            <polyline points="68,89 65,118 67,148" fill="none" />
+            <polyline points="112,89 115,118 113,148" fill="none" />
+            <circle cx="56" cy="62" r="2.5" fill="#09160d" />
+            <circle cx="124" cy="62" r="2.5" fill="#09160d" />
+            <circle cx="65" cy="118" r="3" fill="#09160d" />
+            <circle cx="115" cy="118" r="3" fill="#09160d" />
           </g>
 
-          <rect x="36" y="30" width="142" height="14" fill="url(#suitScanLine)">
-            <animate attributeName="y" values="30;172;30" dur="4s" repeatCount="indefinite" />
-          </rect>
-
-          <g fontFamily="monospace" fontSize="7.5" fill="#9ef0a8">
-            <line x1="135" y1="74" x2="172" y2="74" stroke="#9ef0a8" strokeOpacity="0.5" />
-            <text x="175" y="76">БАТАРЕИ</text>
-            <line x1="122" y1="98.5" x2="172" y2="98.5" stroke="#9ef0a8" strokeOpacity="0.5" />
-            <text x="175" y="100.5">СЖО</text>
-            <line x1="130" y1="146" x2="172" y2="146" stroke="#9ef0a8" strokeOpacity="0.5" />
-            <text x="175" y="148">ПРЫЖОК</text>
-          </g>
-
-          <rect x="246" y="6" width="228" height="193" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
-          <text x="254" y="20" fill="#9ef0a8" fontSize="8.5" fontFamily="monospace" opacity="0.85">
-            HELMET // V2MA - V3MA [3/4]
+          <rect x="186" y="6" width="168" height="153" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+          <text x="194" y="19" fill="#9ef0a8" fontSize="8" fontFamily="monospace" opacity="0.8">
+            PHOENIX // РЕАНИМАЦИЯ
           </text>
 
-          <g stroke="#9ef0a8" strokeWidth="1.3">
-            <path
-              d="M276 112 C272 74, 304 48, 344 54 C364 57, 376 70, 380 86 L378 134 L344 156 L292 146 Z"
-              fill="rgba(158, 240, 168, 0.08)"
-            />
-            <path
-              d="M282 104 C282 70, 312 52, 346 56 L354 70 C324 68, 304 82, 298 110 Z"
-              fill="rgba(158, 240, 168, 0.22)"
-            />
-            <circle cx="322" cy="108" r="9" fill="#09160d" />
-            <circle cx="322" cy="108" r="4.5" />
-            <path d="M294 128 L316 115" strokeWidth="2" />
+          <rect x="196" y="30" width="148" height="54" fill="rgba(158, 240, 168, 0.04)" stroke="#9ef0a8" strokeOpacity="0.3" />
+          <line x1="196" y1="57" x2="344" y2="57" stroke="#9ef0a8" strokeOpacity="0.15" />
 
-            <path d="M346 66 L384 72 L386 98 L348 96 Z" fill="#09160d" />
-            <ellipse cx="378" cy="75" rx="6" ry="7" fill="#09160d" />
-            <ellipse cx="386" cy="91" rx="6" ry="7" fill="#09160d" />
-            <ellipse cx="362" cy="93" rx="6.5" ry="7.5" fill="#09160d" />
+          <polyline
+            points="198,57 224,57 230,49 235,63 241,36 247,76 253,52 259,57 294,57 300,49 305,63 311,36 317,76 323,52 342,57"
+            fill="none"
+            stroke="#9ef0a8"
+            strokeWidth="1.6"
+            strokeDasharray="180"
+          >
+            <animate attributeName="stroke-dashoffset" from="180" to="0" dur="2.2s" repeatCount="indefinite" />
+          </polyline>
 
-            <path d="M350 98 L384 102 L380 144 L346 154 Z" fill="rgba(158, 240, 168, 0.1)" />
-            <ellipse cx="358" cy="136" rx="13" ry="15" fill="#09160d" />
-            <ellipse cx="358" cy="136" rx="8.5" ry="10" strokeDasharray="3 2" />
-            <ellipse cx="385" cy="130" rx="8" ry="11" fill="#09160d" />
-          </g>
+          <g fontFamily="monospace" fontSize="8" fill="#9ef0a8">
+            <text x="196" y="102">АДРЕНАЛИН:</text>
+            <rect x="262" y="95" width="80" height="7" stroke="#9ef0a8" strokeOpacity="0.5" />
+            <rect x="263" y="96" width="64" height="5" fill="#9ef0a8">
+              <animate attributeName="opacity" values="0.5;1;0.5" dur="1.8s" repeatCount="indefinite" />
+            </rect>
 
-          <g fill="#9ef0a8">
-            <circle cx="379" cy="75" r="2.6">
-              <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
-            </circle>
-            <circle cx="387" cy="91" r="2.6">
-              <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
-            </circle>
-            <circle cx="363" cy="93" r="2.8">
-              <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
-            </circle>
-          </g>
+            <text x="196" y="120">ГЕМОСТАТ:</text>
+            <rect x="262" y="113" width="80" height="7" stroke="#9ef0a8" strokeOpacity="0.5" />
+            <rect x="263" y="114" width="72" height="5" fill="#9ef0a8" fillOpacity="0.85" />
 
-          <g fontFamily="monospace" fontSize="7.5" fill="#9ef0a8">
-            <line x1="392" y1="84" x2="416" y2="76" stroke="#9ef0a8" strokeOpacity="0.5" />
-            <text x="419" y="78">ПНВ / AR</text>
-            <line x1="371" y1="138" x2="416" y2="138" stroke="#9ef0a8" strokeOpacity="0.5" />
-            <text x="419" y="140">ФИЛЬТР</text>
+            <text x="196" y="142" fill="#e6ffe9">
+              ЦИКЛ АВТОНОМНОСТИ: ~2.5 Ч
+            </text>
           </g>
         </svg>
       </div>
     </div>
   );
 }
+
+  
+function WeaponHudGraphic({ weaponIndex }: { weaponIndex: number }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "14px",
+        marginBottom: "14px",
+        border: "1px solid rgba(158, 240, 168, 0.2)",
+        backgroundColor: "rgba(9, 22, 13, 0.65)",
+      }}
+    >
+      {weaponIndex === 0 && (
+        <svg
+          width="360"
+          height="135"
+          viewBox="0 0 360 135"
+          fill="none"
+          xmlns="http://w3.org"
+          style={{ filter: "drop-shadow(0 0 6px rgba(158, 240, 168, 0.2))" }}
+        >
+          <rect x="6" y="6" width="348" height="123" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+          <text x="14" y="19" fill="#9ef0a8" fontSize="8" fontFamily="monospace" opacity="0.8">
+            PLASMA // МАГНИТНЫЙ КОНТУР И СГУСТОК
+          </text>
+
+          <g stroke="#9ef0a8" strokeWidth="1.2">
+            {/* Приклад и корпус */}
+            <path d="M24 58 L74 58 L84 50 L185 50 L205 56 L262 56 L262 68 L205 68 L185 78 L98 78 L88 98 L76 96 L84 78 L62 78 L54 88 L24 88 Z" fill="rgba(158, 240, 168, 0.06)" />
+            {/* Радиаторные ребра снизу */}
+            <line x1="125" y1="78" x2="125" y2="88" />
+            <line x1="133" y1="78" x2="133" y2="88" />
+            <line x1="141" y1="78" x2="141" y2="88" />
+            <line x1="149" y1="78" x2="149" y2="88" />
+            {/* Стабилизирующие кольца на стволе */}
+            <line x1="224" y1="51" x2="224" y2="73" />
+            <line x1="234" y1="52" x2="234" y2="72" />
+            <line x1="244" y1="53" x2="244" y2="71" />
+          </g>
+
+          {/* 3 светящиеся ячейки сжиженных кристаллов сверху */}
+          <g fill="#9ef0a8">
+            <rect x="112" y="40" width="12" height="9" rx="1">
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" begin="0s" repeatCount="indefinite" />
+            </rect>
+            <rect x="132" y="40" width="12" height="9" rx="1">
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" begin="0.3s" repeatCount="indefinite" />
+            </rect>
+            <rect x="152" y="40" width="12" height="9" rx="1">
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" begin="0.6s" repeatCount="indefinite" />
+            </rect>
+          </g>
+
+          {/* Выброс плазменного тороида */}
+          <ellipse cx="272" cy="62" rx="4" ry="7" stroke="#9ef0a8" strokeWidth="1.5" fill="rgba(158, 240, 168, 0.35)">
+            <animate attributeName="cx" values="268;342" dur="1.4s" repeatCount="indefinite" />
+            <animate attributeName="rx" values="3;8" dur="1.4s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="1;0" dur="1.4s" repeatCount="indefinite" />
+          </ellipse>
+        </svg>
+      )}
+
+      {weaponIndex === 1 && (
+        <svg
+          width="360"
+          height="135"
+          viewBox="0 0 360 135"
+          fill="none"
+          xmlns="http://w3.org"
+          style={{ filter: "drop-shadow(0 0 6px rgba(158, 240, 168, 0.2))" }}
+        >
+          <rect x="6" y="6" width="348" height="123" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+          <text x="14" y="19" fill="#9ef0a8" fontSize="8" fontFamily="monospace" opacity="0.8">
+            AR4 // КОНВЕРГЕНЦИЯ ЛУЧЕЙ (600–1000 НМ)
+          </text>
+
+          <g stroke="#9ef0a8" strokeWidth="1.2">
+            {/* Приклад */}
+            <path d="M24 58 L78 58 L84 68 L66 86 L24 86 Z" fill="rgba(158, 240, 168, 0.06)" />
+            {/* Верхний кожух оптического блока */}
+            <path d="M84 48 L228 48 L234 64 L84 64 Z" fill="rgba(158, 240, 168, 0.1)" />
+            {/* Рукоять, энергоячейка снизу и нижняя защитная рамка */}
+            <path d="M92 64 L84 94 L96 96 L104 64" />
+            <rect x="132" y="66" width="54" height="11" rx="2" fill="rgba(158, 240, 168, 0.14)" />
+            <path d="M102 84 L232 84 L232 64" />
+          </g>
+
+          {/* 3 кристалла внутри кожуха */}
+          <g fill="#9ef0a8" fillOpacity="0.7">
+            <polygon points="120,52 128,50 128,54" />
+            <polygon points="120,56 128,54 128,58" />
+            <polygon points="120,60 128,58 128,62" />
+          </g>
+
+          {/* Сходящиеся лучи (конвергенция) и единый импульс */}
+          <g stroke="#9ef0a8" strokeWidth="1">
+            <line x1="130" y1="52" x2="234" y2="56" strokeOpacity="0.6" />
+            <line x1="130" y1="56" x2="234" y2="56" strokeOpacity="0.8" />
+            <line x1="130" y1="60" x2="234" y2="56" strokeOpacity="0.6" />
+          </g>
+          <line x1="236" y1="56" x2="346" y2="56" stroke="#9ef0a8" strokeWidth="2.2">
+            <animate attributeName="opacity" values="0;1;0;1;0" dur="0.9s" repeatCount="indefinite" />
+          </line>
+        </svg>
+      )}
+
+      {weaponIndex === 2 && (
+        <svg
+          width="360"
+          height="135"
+          viewBox="0 0 360 135"
+          fill="none"
+          xmlns="http://w3.org"
+          style={{ filter: "drop-shadow(0 0 6px rgba(158, 240, 168, 0.2))" }}
+        >
+          <rect x="6" y="6" width="348" height="123" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+          <text x="14" y="19" fill="#9ef0a8" fontSize="8" fontFamily="monospace" opacity="0.8">
+            RELSATRON // НАКОПЛЕНИЕ ЗАРЯДА И РАЗГОН
+          </text>
+
+          <g stroke="#9ef0a8" strokeWidth="1.2">
+            {/* Рамочный приклад и ресивер */}
+            <path d="M22 58 L78 58 L88 52 L114 52 L114 82 L88 82 L78 100 L68 98 L74 82 L22 86 Z" fill="rgba(158, 240, 168, 0.06)" />
+            {/* Две параллельные направляющие рельсы */}
+            <rect x="114" y="54" width="164" height="5" fill="rgba(158, 240, 168, 0.12)" />
+            <rect x="114" y="74" width="164" height="5" fill="rgba(158, 240, 168, 0.12)" />
+            <line x1="278" y1="52" x2="278" y2="81" />
+          </g>
+
+          {/* 6 вертикальных конденсаторов сверху */}
+          {[124, 146, 168, 190, 212, 234].map((xPos, idx) => (
+            <rect key={xPos} x={xPos} y="41" width="9" height="11" stroke="#9ef0a8" fill="#9ef0a8" fillOpacity="0.2">
+              <animate
+                attributeName="fill-opacity"
+                values="0.1;0.95;0.1"
+                dur="1.5s"
+                begin={`${idx * 0.15}s`}
+                repeatCount="indefinite"
+              />
+            </rect>
+          ))}
+
+          {/* Кинетический снаряд, разгоняемый между рельсами */}
+          <rect x="120" y="63" width="14" height="6" fill="#e6ffe9">
+            <animate attributeName="x" values="120;120;345" keyTimes="0;0.55;1" dur="1.5s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.4;1;0" keyTimes="0;0.6;1" dur="1.5s" repeatCount="indefinite" />
+          </rect>
+        </svg>
+      )}
+    </div>
+  );
+}
+
+  
+function ExosuitHudGraphic() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "14px",
+        marginBottom: "14px",
+        border: "1px solid rgba(158, 240, 168, 0.2)",
+        backgroundColor: "rgba(9, 22, 13, 0.65)",
+      }}
+    >
+      <svg
+        width="360"
+        height="170"
+        viewBox="0 0 360 170"
+        fill="none"
+        xmlns="http://w3.org"
+        style={{ filter: "drop-shadow(0 0 6px rgba(158, 240, 168, 0.2))" }}
+      >
+        <defs>
+          <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#9ef0a8" stopOpacity="0" />
+            <stop offset="50%" stopColor="#9ef0a8" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#9ef0a8" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        <rect x="8" y="8" width="164" height="154" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+        <text x="16" y="21" fill="#9ef0a8" fontSize="8" fontFamily="monospace" opacity="0.8">
+          SUIT // РАЗВЕДЧИК
+        </text>
+
+        <g stroke="#9ef0a8" strokeWidth="1.2">
+          <path d="M76 42 L104 42 L114 54 L108 88 L72 88 L66 54 Z" fill="rgba(158, 240, 168, 0.08)" />
+          <line x1="74" y1="56" x2="106" y2="56" strokeOpacity="0.5" />
+          <line x1="73" y1="65" x2="107" y2="65" strokeOpacity="0.5" />
+          <line x1="74" y1="74" x2="106" y2="74" strokeOpacity="0.5" />
+          <path d="M66 54 L53 64 L50 96 L59 98 L64 72" fill="rgba(158, 240, 168, 0.06)" />
+          <circle cx="57" cy="68" r="5" strokeOpacity="0.85" />
+          <path d="M114 54 L127 64 L130 96 L121 98 L116 72" fill="rgba(158, 240, 168, 0.06)" />
+          <path d="M74 88 L71 146 L84 146 L88 104 L92 104 L96 146 L109 146 L106 88 Z" fill="rgba(158, 240, 168, 0.06)" />
+          <rect x="72" y="116" width="11" height="8" fill="#9ef0a8" fillOpacity="0.2" />
+          <rect x="97" y="116" width="11" height="8" fill="#9ef0a8" fillOpacity="0.2" />
+        </g>
+
+        <circle cx="90" cy="65" r="2.5" fill="#9ef0a8">
+          <animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="57" cy="68" r="2" fill="#9ef0a8">
+          <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite" />
+        </circle>
+
+        <rect x="14" y="34" width="152" height="14" fill="url(#scanGrad)">
+          <animate attributeName="y" values="34;138;34" dur="3.6s" repeatCount="indefinite" />
+        </rect>
+
+        <rect x="188" y="8" width="164" height="154" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+        <text x="196" y="21" fill="#9ef0a8" fontSize="8" fontFamily="monospace" opacity="0.8">
+          OPTICS // V2MA - V3MA
+        </text>
+
+        <g stroke="#9ef0a8" strokeWidth="1.3">
+          <path d="M244 82 C244 48, 296 48, 296 82 L292 118 L270 132 L248 118 Z" fill="rgba(158, 240, 168, 0.07)" />
+          <path d="M254 54 L286 54 L282 72 L258 72 Z" fill="rgba(158, 240, 168, 0.14)" />
+          <circle cx="270" cy="68" r="5.5" fill="#09160d" />
+          <circle cx="255" cy="82" r="5.5" fill="#09160d" />
+          <circle cx="285" cy="82" r="5.5" fill="#09160d" />
+          <circle cx="247" cy="112" r="10" fill="rgba(158, 240, 168, 0.12)" />
+          <circle cx="247" cy="112" r="5.5" />
+          <circle cx="293" cy="112" r="10" fill="rgba(158, 240, 168, 0.12)" />
+          <circle cx="293" cy="112" r="5.5" />
+        </g>
+
+        <g fill="#9ef0a8">
+          <circle cx="270" cy="68" r="2.2">
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="255" cy="82" r="2.2">
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="285" cy="82" r="2.2">
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
+          </circle>
+        </g>
+
+        <line x1="296" y1="82" x2="322" y2="74" stroke="#9ef0a8" strokeOpacity="0.6" strokeWidth="0.9" />
+        <text x="325" y="76" fill="#9ef0a8" fontSize="7.5" fontFamily="monospace">ПНВ</text>
+        <line x1="303" y1="112" x2="322" y2="112" stroke="#9ef0a8" strokeOpacity="0.6" strokeWidth="0.9" />
+        <text x="325" y="114" fill="#9ef0a8" fontSize="7.5" fontFamily="monospace">СЖО</text>
+      </svg>
+    </div>
+  );
+}
+
+
 
   
   const [activeIndex, setActiveIndex] = useState(0);
@@ -1088,6 +1279,9 @@ function ExosuitHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties })
                       {entry.visual === "atom-emblem" && <AtomEmblem orderStyle={orderStyle} />}
                       {entry.visual === "hierarchy-tree" && <HierarchyTree orderStyle={orderStyle} />}
                       {activeSection.index === "03" && index === 0 && <ExosuitHudGraphic orderStyle={orderStyle} />}
+                      {activeSection.index === "04" && <WeaponHudGraphic weaponIndex={index} />}
+                      {activeSection.index === "05" && index === 0 && <MitechHudGraphic orderStyle={orderStyle} />}
+
 
 
                       <p
