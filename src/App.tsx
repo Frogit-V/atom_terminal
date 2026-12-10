@@ -33,58 +33,132 @@ function AtomEmblem() {
         backgroundColor: "rgba(158, 240, 168, 0.02)",
       }}
     >
+      <style>{`
+        @keyframes atom-pulse {
+          0%, 100% { filter: drop-shadow(0 0 6px rgba(158, 240, 168, 0.25)); }
+          50% { filter: drop-shadow(0 0 12px rgba(158, 240, 168, 0.55)); }
+        }
+        .atom-lambda-core {
+          animation: atom-pulse 3.5s ease-in-out infinite;
+        }
+      `}</style>
+
       <svg
         viewBox="0 0 220 220"
-        width="96"
-        height="96"
-        aria-label="Эмблема А.Т.О.М"
-        style={{ flexShrink: 0, filter: "drop-shadow(0 0 8px rgba(158, 240, 168, 0.25))" }}
+        width="104"
+        height="104"
+        aria-label="Анимированная эмблема А.Т.О.М"
+        style={{ flexShrink: 0, overflow: "visible" }}
       >
+        <defs>
+          {/* Траектории 3 орбит в локальных координатах (эллипс 90x34) */}
+          <path
+            id="orbit-path"
+            d="M -90,0 A 90,34 0 1,1 90,0 A 90,34 0 1,1 -90,0"
+          />
+          <filter id="electron-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* Внешнее защитное кольцо */}
         <circle
           cx="110"
           cy="110"
           r="98"
           fill="none"
-          stroke="rgba(158, 240, 168, 0.45)"
-          strokeWidth="2"
-        />
-        <ellipse
-          cx="110"
-          cy="110"
-          rx="90"
-          ry="34"
-          transform="rotate(-22 110 110)"
-          fill="none"
           stroke="rgba(158, 240, 168, 0.4)"
           strokeWidth="1.8"
+          strokeDasharray="6 3"
         />
-        <ellipse
+        <circle
           cx="110"
           cy="110"
-          rx="90"
-          ry="34"
-          transform="rotate(42 110 110)"
+          r="93"
           fill="none"
-          stroke="rgba(158, 240, 168, 0.4)"
-          strokeWidth="1.8"
+          stroke="rgba(158, 240, 168, 0.2)"
+          strokeWidth="1"
         />
-        <ellipse
-          cx="110"
-          cy="110"
-          rx="34"
-          ry="90"
-          transform="rotate(-14 110 110)"
-          fill="none"
-          stroke="rgba(158, 240, 168, 0.4)"
-          strokeWidth="1.8"
-        />
+
+        {/* Орбита 1 (-22 град) + вращающийся электрон */}
+        <g transform="translate(110, 110) rotate(-22)">
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="90"
+            ry="34"
+            fill="none"
+            stroke="rgba(158, 240, 168, 0.38)"
+            strokeWidth="1.6"
+          />
+          <circle r="5.5" fill="#07110a" stroke="#9ef0a8" strokeWidth="2.2" filter="url(#electron-glow)">
+            <animateMotion dur="5.2s" repeatCount="indefinite">
+              <mpath href="#orbit-path" />
+            </animateMotion>
+          </circle>
+          <circle r="2" fill="#e6ffe9">
+            <animateMotion dur="5.2s" repeatCount="indefinite">
+              <mpath href="#orbit-path" />
+            </animateMotion>
+          </circle>
+        </g>
+
+        {/* Орбита 2 (42 град) + вращающийся электрон */}
+        <g transform="translate(110, 110) rotate(42)">
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="90"
+            ry="34"
+            fill="none"
+            stroke="rgba(158, 240, 168, 0.38)"
+            strokeWidth="1.6"
+          />
+          <circle r="5.5" fill="#07110a" stroke="#9ef0a8" strokeWidth="2.2" filter="url(#electron-glow)">
+            <animateMotion dur="6.4s" begin="-2.1s" repeatCount="indefinite">
+              <mpath href="#orbit-path" />
+            </animateMotion>
+          </circle>
+          <circle r="2" fill="#e6ffe9">
+            <animateMotion dur="6.4s" begin="-2.1s" repeatCount="indefinite">
+              <mpath href="#orbit-path" />
+            </animateMotion>
+          </circle>
+        </g>
+
+        {/* Орбита 3 (76 град) + вращающийся электрон */}
+        <g transform="translate(110, 110) rotate(76)">
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="90"
+            ry="34"
+            fill="none"
+            stroke="rgba(158, 240, 168, 0.38)"
+            strokeWidth="1.6"
+          />
+          <circle r="5.5" fill="#07110a" stroke="#9ef0a8" strokeWidth="2.2" filter="url(#electron-glow)">
+            <animateMotion dur="5.8s" begin="-4.0s" repeatCount="indefinite">
+              <mpath href="#orbit-path" />
+            </animateMotion>
+          </circle>
+          <circle r="2" fill="#e6ffe9">
+            <animateMotion dur="5.8s" begin="-4.0s" repeatCount="indefinite">
+              <mpath href="#orbit-path" />
+            </animateMotion>
+          </circle>
+        </g>
+
+        {/* Центральное ядро — Лямбда */}
         <path
+          className="atom-lambda-core"
           d="M 76 46 H 106 L 146 164 H 168 V 180 H 130 L 106 108 L 76 180 H 52 L 96 84 L 88 62 H 76 Z"
           fill="#9ef0a8"
         />
-        <circle cx="88" cy="24" r="7" fill="#07110a" stroke="#9ef0a8" strokeWidth="2.2" />
-        <circle cx="192" cy="88" r="7" fill="#07110a" stroke="#9ef0a8" strokeWidth="2.2" />
-        <circle cx="96" cy="196" r="7" fill="#07110a" stroke="#9ef0a8" strokeWidth="2.2" />
       </svg>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -141,11 +215,8 @@ function HierarchyTree() {
 
         {/* Линии подчинения */}
         <g stroke="rgba(158, 240, 168, 0.55)" strokeWidth="1.5" fill="none">
-          {/* Руководитель -> Зам */}
           <line x1="380" y1="42" x2="380" y2="62" markerEnd="url(#arrow-green)" />
-          {/* Зам -> SIGHT (центральная ось) */}
           <line x1="380" y1="104" x2="380" y2="454" markerEnd="url(#arrow-green)" />
-          {/* Зам -> NET и WARD */}
           <polyline points="380,118 185,118 185,138" markerEnd="url(#arrow-green)" />
           <polyline points="380,118 575,118 575,138" markerEnd="url(#arrow-green)" />
 
@@ -162,15 +233,11 @@ function HierarchyTree() {
           {/* Ветка WARD */}
           <line x1="575" y1="182" x2="575" y2="204" markerEnd="url(#arrow-green)" />
           <line x1="575" y1="238" x2="575" y2="258" markerEnd="url(#arrow-green)" />
-          {/* Куратор -> приоритет на ось SIGHT */}
           <line x1="505" y1="221" x2="384" y2="221" strokeDasharray="4 3" markerEnd="url(#arrow-green)" />
-          {/* Интендант -> Дознаватель и Инспектор */}
           <polyline points="575,292 495,292 495,314" markerEnd="url(#arrow-green)" />
           <polyline points="575,292 655,292 655,314" markerEnd="url(#arrow-green)" />
           <line x1="565" y1="332" x2="585" y2="332" markerEnd="url(#arrow-green)" />
-          {/* Инспектор -> командование SIGHT */}
           <polyline points="655,350 655,366 384,366" strokeDasharray="4 3" markerEnd="url(#arrow-green)" />
-          {/* Дознаватель / Инспектор -> Надсмотрщик */}
           <polyline points="495,350 495,388 575,388 575,404" markerEnd="url(#arrow-green)" />
           <polyline points="655,350 655,388 575,388" />
         </g>
