@@ -4,6 +4,7 @@ type Entry = {
   heading: string;
   category?: string;
   filterGroup?: string;
+  visual?: "atom-emblem" | "hierarchy-tree";
   body: string;
   points?: string[];
 };
@@ -18,6 +19,220 @@ type Section = {
   entries: Entry[];
   command: string;
 };
+
+function AtomEmblem() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "20px",
+        padding: "14px 16px",
+        marginBottom: "14px",
+        border: "1px solid rgba(158, 240, 168, 0.16)",
+        backgroundColor: "rgba(158, 240, 168, 0.02)",
+      }}
+    >
+      <svg
+        viewBox="0 0 220 220"
+        width="96"
+        height="96"
+        aria-label="Эмблема А.Т.О.М"
+        style={{ flexShrink: 0, filter: "drop-shadow(0 0 8px rgba(158, 240, 168, 0.25))" }}
+      >
+        <circle
+          cx="110"
+          cy="110"
+          r="98"
+          fill="none"
+          stroke="rgba(158, 240, 168, 0.45)"
+          strokeWidth="2"
+        />
+        <ellipse
+          cx="110"
+          cy="110"
+          rx="90"
+          ry="34"
+          transform="rotate(-22 110 110)"
+          fill="none"
+          stroke="rgba(158, 240, 168, 0.4)"
+          strokeWidth="1.8"
+        />
+        <ellipse
+          cx="110"
+          cy="110"
+          rx="90"
+          ry="34"
+          transform="rotate(42 110 110)"
+          fill="none"
+          stroke="rgba(158, 240, 168, 0.4)"
+          strokeWidth="1.8"
+        />
+        <ellipse
+          cx="110"
+          cy="110"
+          rx="34"
+          ry="90"
+          transform="rotate(-14 110 110)"
+          fill="none"
+          stroke="rgba(158, 240, 168, 0.4)"
+          strokeWidth="1.8"
+        />
+        <path
+          d="M 76 46 H 106 L 146 164 H 168 V 180 H 130 L 106 108 L 76 180 H 52 L 96 84 L 88 62 H 76 Z"
+          fill="#9ef0a8"
+        />
+        <circle cx="88" cy="24" r="7" fill="#07110a" stroke="#9ef0a8" strokeWidth="2.2" />
+        <circle cx="192" cy="88" r="7" fill="#07110a" stroke="#9ef0a8" strokeWidth="2.2" />
+        <circle cx="96" cy="196" r="7" fill="#07110a" stroke="#9ef0a8" strokeWidth="2.2" />
+      </svg>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+        <span
+          style={{
+            fontSize: "11px",
+            letterSpacing: "0.14em",
+            color: "#9ef0a8",
+            textTransform: "uppercase",
+          }}
+        >
+          // ИДЕНТИФИКАТОР ПОДРАЗДЕЛЕНИЯ
+        </span>
+        <strong style={{ fontSize: "15px", color: "#e6ffe9", fontWeight: 600 }}>
+          Кодекс Аксессоров — Разведывательная ячейка Сектора 8
+        </strong>
+        <span style={{ fontSize: "12.5px", color: "rgba(255, 255, 255, 0.72)" }}>
+          Гайд для сотрудников А.Т.О.М и ознакомительный курс по регламенту сектора
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function HierarchyTree() {
+  return (
+    <div
+      style={{
+        marginBottom: "14px",
+        padding: "12px",
+        border: "1px solid rgba(158, 240, 168, 0.16)",
+        backgroundColor: "rgba(158, 240, 168, 0.02)",
+        overflowX: "auto",
+      }}
+    >
+      <svg
+        viewBox="0 0 760 520"
+        style={{ width: "100%", minWidth: "560px", height: "auto", display: "block" }}
+        aria-label="Схема иерархии ячейки А.Т.О.М"
+      >
+        <defs>
+          <marker
+            id="arrow-green"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#9ef0a8" />
+          </marker>
+        </defs>
+
+        {/* Линии подчинения */}
+        <g stroke="rgba(158, 240, 168, 0.55)" strokeWidth="1.5" fill="none">
+          {/* Руководитель -> Зам */}
+          <line x1="380" y1="42" x2="380" y2="62" markerEnd="url(#arrow-green)" />
+          {/* Зам -> SIGHT (центральная ось) */}
+          <line x1="380" y1="104" x2="380" y2="454" markerEnd="url(#arrow-green)" />
+          {/* Зам -> NET и WARD */}
+          <polyline points="380,118 185,118 185,138" markerEnd="url(#arrow-green)" />
+          <polyline points="380,118 575,118 575,138" markerEnd="url(#arrow-green)" />
+
+          {/* Ветка NET */}
+          <line x1="185" y1="182" x2="185" y2="204" markerEnd="url(#arrow-green)" />
+          <polyline points="185,244 105,244 105,264" markerEnd="url(#arrow-green)" />
+          <polyline points="185,244 265,244 265,264" markerEnd="url(#arrow-green)" />
+          <line x1="175" y1="282" x2="195" y2="282" markerEnd="url(#arrow-green)" />
+          <polyline points="105,300 105,334 125,334" markerEnd="url(#arrow-green)" />
+          <polyline points="265,300 265,314 185,314 185,320" markerEnd="url(#arrow-green)" />
+          <line x1="185" y1="354" x2="185" y2="374" markerEnd="url(#arrow-green)" />
+          <line x1="185" y1="408" x2="185" y2="428" markerEnd="url(#arrow-green)" />
+
+          {/* Ветка WARD */}
+          <line x1="575" y1="182" x2="575" y2="204" markerEnd="url(#arrow-green)" />
+          <line x1="575" y1="238" x2="575" y2="258" markerEnd="url(#arrow-green)" />
+          {/* Куратор -> приоритет на ось SIGHT */}
+          <line x1="505" y1="221" x2="384" y2="221" strokeDasharray="4 3" markerEnd="url(#arrow-green)" />
+          {/* Интендант -> Дознаватель и Инспектор */}
+          <polyline points="575,292 495,292 495,314" markerEnd="url(#arrow-green)" />
+          <polyline points="575,292 655,292 655,314" markerEnd="url(#arrow-green)" />
+          <line x1="565" y1="332" x2="585" y2="332" markerEnd="url(#arrow-green)" />
+          {/* Инспектор -> командование SIGHT */}
+          <polyline points="655,350 655,366 384,366" strokeDasharray="4 3" markerEnd="url(#arrow-green)" />
+          {/* Дознаватель / Инспектор -> Надсмотрщик */}
+          <polyline points="495,350 495,388 575,388 575,404" markerEnd="url(#arrow-green)" />
+          <polyline points="655,350 655,388 575,388" />
+        </g>
+
+        {/* Блоки руководства */}
+        <g fontFamily="monospace" fontSize="11" textAnchor="middle" fill="#e6ffe9">
+          <rect x="290" y="10" width="180" height="32" fill="#09160d" stroke="#9ef0a8" strokeWidth="1.5" />
+          <text x="380" y="30" fontWeight="600">Руководитель ячейки</text>
+
+          <rect x="280" y="64" width="200" height="38" fill="#09160d" stroke="#9ef0a8" strokeWidth="1.5" />
+          <text x="380" y="80">Заместитель</text>
+          <text x="380" y="94">Руководителя ячейки</text>
+
+          {/* Отделы */}
+          <polygon points="125,140 245,140 245,172 185,184 125,172" fill="#0d2113" stroke="#9ef0a8" strokeWidth="1.8" />
+          <text x="185" y="164" fill="#9ef0a8" fontWeight="700" fontSize="13">NET</text>
+
+          <polygon points="515,140 635,140 635,172 575,184 515,172" fill="#0d2113" stroke="#9ef0a8" strokeWidth="1.8" />
+          <text x="575" y="164" fill="#9ef0a8" fontWeight="700" fontSize="13">WARD</text>
+
+          <polygon points="315,456 445,456 445,490 380,504 315,490" fill="#0d2113" stroke="#9ef0a8" strokeWidth="1.8" />
+          <text x="380" y="482" fill="#9ef0a8" fontWeight="700" fontSize="13">SIGHT</text>
+
+          {/* Должности NET */}
+          <rect x="110" y="206" width="150" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.7)" />
+          <text x="185" y="226">Научный руководитель</text>
+
+          <rect x="35" y="266" width="140" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.55)" />
+          <text x="105" y="286">Научный советник</text>
+
+          <rect x="197" y="266" width="136" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.55)" />
+          <text x="265" y="286">Эксперт</text>
+
+          <rect x="127" y="322" width="116" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.45)" />
+          <text x="185" y="342">Лаборант</text>
+
+          <rect x="127" y="376" width="116" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.45)" />
+          <text x="185" y="396">Специалист</text>
+
+          <rect x="127" y="430" width="116" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.35)" />
+          <text x="185" y="450">Аспирант</text>
+
+          {/* Должности WARD */}
+          <rect x="505" y="206" width="140" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.7)" />
+          <text x="575" y="226">Куратор</text>
+
+          <rect x="505" y="260" width="140" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.55)" />
+          <text x="575" y="280">Интендант</text>
+
+          <rect x="425" y="316" width="140" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.45)" />
+          <text x="495" y="336">Дознаватель</text>
+
+          <rect x="587" y="316" width="136" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.45)" />
+          <text x="655" y="336">Инспектор</text>
+
+          <rect x="505" y="406" width="140" height="32" fill="#09160d" stroke="rgba(158, 240, 168, 0.35)" />
+          <text x="575" y="426">Надсмотрщик</text>
+        </g>
+      </svg>
+    </div>
+  );
+}
 
 const sections: Section[] = [
   {
@@ -53,6 +268,7 @@ const sections: Section[] = [
       {
         category: "ДОКТРИНА ПОДРАЗДЕЛЕНИЯ",
         filterGroup: "УСТАВ И САНКЦИИ",
+        visual: "atom-emblem",
         heading: "Предназначение ячейки А.Т.О.М",
         body: "Подразделение выступает одновременно как научно-исследовательская структура и центр технического обеспечения разведывательной ячейки Сектора 8.",
         points: [
@@ -167,10 +383,11 @@ const sections: Section[] = [
         ],
       },
       {
-        category: "РЕЕСТР АРХИВА",
-        filterGroup: "ХРОНИКА",
-        heading: "Паспорт Кодекса Аксессоров",
-        body: "Сведения о составителях и редакторской группе оригинального свода правил Сектора 8.",
+        category: "СХЕМА ПОДЧИНЕНИЯ // РЕЕСТР",
+        filterGroup: "СТРУКТУРА",
+        visual: "hierarchy-tree",
+        heading: "Общая блок-схема иерархии и паспорт Кодекса",
+        body: "Визуальная структура взаимодействия отделов NET, WARD и SIGHT, а также сведения о составителях свода правил Сектора 8.",
         points: [
           "Дата формирования документа: 16.07.2024.",
           "Авторы-составители: Чарли «Проницатель» Бойд, Ветал «Кастрюля» Пэйн.",
@@ -603,6 +820,9 @@ export default function App() {
                       >
                         {entry.heading}
                       </h2>
+
+                      {entry.visual === "atom-emblem" && <AtomEmblem />}
+                      {entry.visual === "hierarchy-tree" && <HierarchyTree />}
 
                       <p
                         className="symbol-glitch"
