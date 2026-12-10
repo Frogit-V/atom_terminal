@@ -1302,7 +1302,7 @@ function ExosuitHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties })
                         {entry.heading}
                       </h2>
 
-                      {entry.visual === "atom-emblem" && < orderStyle={orderStyle} />}
+                      {entry.visual === "atom-emblem" && <AtomEmblem orderStyle={orderStyle} />}
                       {entry.visual === "hierarchy-tree" && <HierarchyTree orderStyle={orderStyle} />}
                       {activeSection.index === "03" && index === 0 && <ExosuitHudGraphic orderStyle={orderStyle} />}
                       {activeSection.index === "04" && <WeaponHudGraphic weaponIndex={index} orderStyle={orderStyle} />}
