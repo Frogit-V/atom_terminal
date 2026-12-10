@@ -23,7 +23,7 @@ type Section = {
 function AtomEmblem({ orderStyle }: { orderStyle?: React.CSSProperties }) {
   return (
     <div
-      className="reveal"
+      className="reveal atom-emblem-box"
       style={{
         ...orderStyle,
         display: "flex",
@@ -861,7 +861,7 @@ function WeaponHudGraphic({
         backgroundColor: "rgba(9, 22, 13, 0.65)",
       }}
     >
-      <div className="symbol-glitch atom-visual-glitch" style={orderStyle}>
+        <div className="symbol-glitch atom-visual-glitch hud-svg-wrap" style={orderStyle}>
         {weaponIndex === 0 && (
           <svg
             width="360"
@@ -1007,7 +1007,7 @@ function ExosuitHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties })
         backgroundColor: "rgba(9, 22, 13, 0.65)",
       }}
     >
-      <div className="symbol-glitch atom-visual-glitch" style={orderStyle}>
+        <div className="symbol-glitch atom-visual-glitch hud-svg-wrap" style={orderStyle}>
         <svg
           width="360"
           height="170"
@@ -1255,7 +1255,7 @@ function ExosuitHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties })
 
                   return (
                     <section
-                      className="reveal"
+                      className="reveal spec-card"
                       key={entry.heading}
                       style={{
                         ...orderStyle,
@@ -1302,7 +1302,7 @@ function ExosuitHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties })
                         {entry.heading}
                       </h2>
 
-                      {entry.visual === "atom-emblem" && <AtomEmblem orderStyle={orderStyle} />}
+                      {entry.visual === "atom-emblem" && < orderStyle={orderStyle} />}
                       {entry.visual === "hierarchy-tree" && <HierarchyTree orderStyle={orderStyle} />}
                       {activeSection.index === "03" && index === 0 && <ExosuitHudGraphic orderStyle={orderStyle} />}
                       {activeSection.index === "04" && <WeaponHudGraphic weaponIndex={index} orderStyle={orderStyle} />}
