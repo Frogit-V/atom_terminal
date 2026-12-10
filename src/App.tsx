@@ -727,6 +727,9 @@ const sections: Section[] = [
 export default function App() {
 
 function MitechHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties }) {
+  const ecgPath =
+    "M 198,57 L 208,57 L 212,51 L 216,61 L 220,39 L 224,73 L 228,53 L 233,57 L 254,57 L 258,48 L 262,64 L 267,34 L 272,78 L 277,51 L 283,57 L 304,57 L 308,52 L 312,60 L 316,42 L 320,70 L 324,54 L 329,57 L 342,57";
+
   return (
     <div
       className="reveal"
@@ -748,9 +751,17 @@ function MitechHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties }) 
           fill="none"
         >
           <defs>
-            <clipPath id="ecgScreenClip">
-              <rect x="197" y="31" width="146" height="52" />
-            </clipPath>
+            <linearGradient id="ecgTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#9ef0a8" stopOpacity="0.12" />
+              <stop offset="55%" stopColor="#9ef0a8" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#e6ffe9" stopOpacity="1" />
+            </linearGradient>
+            <mask id="ecgSweepMask">
+              <rect x="196" y="30" width="148" height="54" fill="black" />
+              <rect x="126" y="30" width="72" height="54" fill="url(#ecgTrailGrad)">
+                <animate attributeName="x" from="126" to="344" dur="2.6s" repeatCount="indefinite" />
+              </rect>
+            </mask>
           </defs>
 
           <rect x="6" y="6" width="168" height="153" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
@@ -786,24 +797,24 @@ function MitechHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties }) 
           <rect x="196" y="30" width="148" height="54" fill="rgba(158, 240, 168, 0.04)" stroke="#9ef0a8" strokeOpacity="0.3" />
           <line x1="196" y1="57" x2="344" y2="57" stroke="#9ef0a8" strokeOpacity="0.15" />
 
-          <g clipPath="url(#ecgScreenClip)">
-            <polyline
-              points="196,57 224,57 230,49 235,63 241,36 247,76 253,52 259,57 296,57 324,57 330,49 335,63 341,36 347,76 353,52 359,57 396,57 424,57 430,49 435,63 441,36 447,76 453,52 459,57 496,57"
-              fill="none"
-              stroke="#9ef0a8"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            >
-              <animateTransform
-                attributeName="transform"
-                type="translate"
-                from="0 0"
-                to="-100 0"
-                dur="1.4s"
-                repeatCount="indefinite"
-              />
-            </polyline>
-          </g>
+          <path
+            d={ecgPath}
+            fill="none"
+            stroke="#9ef0a8"
+            strokeOpacity="0.16"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+
+          <path
+            d={ecgPath}
+            fill="none"
+            stroke="#9ef0a8"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            mask="url(#ecgSweepMask)"
+          />
 
           <g fontFamily="monospace" fontSize="8" fill="#9ef0a8">
             <text x="196" y="102">АДРЕНАЛИН:</text>
@@ -825,6 +836,7 @@ function MitechHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties }) 
     </div>
   );
 }
+
 
 
   
