@@ -725,6 +725,156 @@ const sections: Section[] = [
 ];
 
 export default function App() {
+
+
+function ExosuitHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties }) {
+  return (
+    <div
+      className="reveal"
+      style={{
+        ...orderStyle,
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "14px",
+        marginBottom: "14px",
+        border: "1px solid rgba(158, 240, 168, 0.2)",
+        backgroundColor: "rgba(9, 22, 13, 0.65)",
+      }}
+    >
+      <div className="symbol-glitch atom-visual-glitch" style={{ ...orderStyle, width: "100%", maxWidth: "480px" }}>
+        <svg
+          viewBox="0 0 480 205"
+          style={{ width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 0 6px rgba(158, 240, 168, 0.22))" }}
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="suitScanLine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#9ef0a8" stopOpacity="0" />
+              <stop offset="50%" stopColor="#9ef0a8" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#9ef0a8" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          <rect x="6" y="6" width="228" height="193" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+          <text x="14" y="20" fill="#9ef0a8" fontSize="8.5" fontFamily="monospace" opacity="0.85">
+            SUIT // «РАЗВЕДЧИК» [ОБЗОР]
+          </text>
+
+          <g stroke="#9ef0a8" strokeWidth="1.2">
+            <path d="M92 34 C96 29, 118 29, 122 34 L126 42 L88 42 Z" fill="rgba(158, 240, 168, 0.14)" />
+            <line x1="94" y1="36" x2="120" y2="36" strokeOpacity="0.6" />
+            <line x1="92" y1="39" x2="122" y2="39" strokeOpacity="0.6" />
+
+            <path d="M88 42 C72 43, 62 52, 60 66 L55 96 L52 114 L66 116 L71 95 L76 68" fill="rgba(158, 240, 168, 0.08)" />
+            <path d="M59 68 L74 73 L73 77 L58 72 Z" fill="rgba(158, 240, 168, 0.25)" />
+            <path d="M58 76 L73 81 L72 85 L57 80 Z" fill="rgba(158, 240, 168, 0.25)" />
+            <path d="M53 102 L68 104 L67 109 L52 107 Z" fill="rgba(158, 240, 168, 0.2)" />
+            <path d="M52 114 L49 124 L55 128 L63 125 L66 116 Z" fill="rgba(158, 240, 168, 0.18)" />
+
+            <path d="M126 42 C142 43, 150 52, 152 66 L156 96 L158 114 L145 116 L140 95 L136 68" fill="rgba(158, 240, 168, 0.08)" />
+            <path d="M144 102 L157 100 L158 105 L145 107 Z" fill="rgba(158, 240, 168, 0.2)" />
+            <path d="M145 116 L148 125 L155 127 L160 122 L158 114 Z" fill="rgba(158, 240, 168, 0.18)" />
+
+            <path d="M78 42 L134 42 L137 64 L131 102 L81 102 L75 64 Z" fill="rgba(158, 240, 168, 0.07)" />
+            <rect x="81" y="50" width="6" height="8" transform="rotate(-12 81 50)" fill="rgba(158, 240, 168, 0.24)" />
+            <rect x="88" y="49" width="6" height="8" transform="rotate(-12 88 49)" fill="rgba(158, 240, 168, 0.24)" />
+            <rect x="95" y="48" width="6" height="8" transform="rotate(-12 95 48)" fill="rgba(158, 240, 168, 0.24)" />
+
+            <line x1="88" y1="64" x2="128" y2="64" strokeOpacity="0.55" />
+            <line x1="87" y1="71" x2="129" y2="71" strokeOpacity="0.55" />
+            <line x1="87" y1="78" x2="129" y2="78" strokeOpacity="0.55" />
+            <line x1="88" y1="85" x2="128" y2="85" strokeOpacity="0.55" />
+
+            <path d="M81 94 L131 94 L130 103 L82 103 Z" fill="rgba(158, 240, 168, 0.15)" />
+            <circle cx="94" cy="98.5" r="3.5" fill="#09160d" />
+            <circle cx="118" cy="98.5" r="3.5" fill="#09160d" />
+
+            <path d="M81 103 L77 184 L96 184 L103 128 L108 128 L113 184 L132 184 L130 103 Z" fill="rgba(158, 240, 168, 0.06)" />
+            <line x1="80" y1="112" x2="102" y2="112" strokeOpacity="0.45" />
+            <line x1="80" y1="120" x2="102" y2="120" strokeOpacity="0.45" />
+            <line x1="109" y1="112" x2="130" y2="112" strokeOpacity="0.45" />
+            <line x1="109" y1="120" x2="130" y2="120" strokeOpacity="0.45" />
+            <path d="M78 140 L95 140 L94 152 L79 152 Z" fill="rgba(158, 240, 168, 0.2)" />
+            <path d="M112 140 L129 140 L128 152 L113 152 Z" fill="rgba(158, 240, 168, 0.2)" />
+          </g>
+
+          <g fill="#9ef0a8">
+            <circle cx="94" cy="98.5" r="1.8">
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="118" cy="98.5" r="1.8">
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite" />
+            </circle>
+          </g>
+
+          <rect x="36" y="30" width="142" height="14" fill="url(#suitScanLine)">
+            <animate attributeName="y" values="30;172;30" dur="4s" repeatCount="indefinite" />
+          </rect>
+
+          <g fontFamily="monospace" fontSize="7.5" fill="#9ef0a8">
+            <line x1="135" y1="74" x2="172" y2="74" stroke="#9ef0a8" strokeOpacity="0.5" />
+            <text x="175" y="76">БАТАРЕИ</text>
+            <line x1="122" y1="98.5" x2="172" y2="98.5" stroke="#9ef0a8" strokeOpacity="0.5" />
+            <text x="175" y="100.5">СЖО</text>
+            <line x1="130" y1="146" x2="172" y2="146" stroke="#9ef0a8" strokeOpacity="0.5" />
+            <text x="175" y="148">ПРЫЖОК</text>
+          </g>
+
+          <rect x="246" y="6" width="228" height="193" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+          <text x="254" y="20" fill="#9ef0a8" fontSize="8.5" fontFamily="monospace" opacity="0.85">
+            HELMET // V2MA - V3MA [3/4]
+          </text>
+
+          <g stroke="#9ef0a8" strokeWidth="1.3">
+            <path
+              d="M276 112 C272 74, 304 48, 344 54 C364 57, 376 70, 380 86 L378 134 L344 156 L292 146 Z"
+              fill="rgba(158, 240, 168, 0.08)"
+            />
+            <path
+              d="M282 104 C282 70, 312 52, 346 56 L354 70 C324 68, 304 82, 298 110 Z"
+              fill="rgba(158, 240, 168, 0.22)"
+            />
+            <circle cx="322" cy="108" r="9" fill="#09160d" />
+            <circle cx="322" cy="108" r="4.5" />
+            <path d="M294 128 L316 115" strokeWidth="2" />
+
+            <path d="M346 66 L384 72 L386 98 L348 96 Z" fill="#09160d" />
+            <ellipse cx="378" cy="75" rx="6" ry="7" fill="#09160d" />
+            <ellipse cx="386" cy="91" rx="6" ry="7" fill="#09160d" />
+            <ellipse cx="362" cy="93" rx="6.5" ry="7.5" fill="#09160d" />
+
+            <path d="M350 98 L384 102 L380 144 L346 154 Z" fill="rgba(158, 240, 168, 0.1)" />
+            <ellipse cx="358" cy="136" rx="13" ry="15" fill="#09160d" />
+            <ellipse cx="358" cy="136" rx="8.5" ry="10" strokeDasharray="3 2" />
+            <ellipse cx="385" cy="130" rx="8" ry="11" fill="#09160d" />
+          </g>
+
+          <g fill="#9ef0a8">
+            <circle cx="379" cy="75" r="2.6">
+              <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="387" cy="91" r="2.6">
+              <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="363" cy="93" r="2.8">
+              <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
+            </circle>
+          </g>
+
+          <g fontFamily="monospace" fontSize="7.5" fill="#9ef0a8">
+            <line x1="392" y1="84" x2="416" y2="76" stroke="#9ef0a8" strokeOpacity="0.5" />
+            <text x="419" y="78">ПНВ / AR</text>
+            <line x1="371" y1="138" x2="416" y2="138" stroke="#9ef0a8" strokeOpacity="0.5" />
+            <text x="419" y="140">ФИЛЬТР</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+  
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeFilter, setActiveFilter] = useState("ВСЕ");
   const [sectionAnimKey, setSectionAnimKey] = useState(0);
@@ -937,6 +1087,8 @@ export default function App() {
 
                       {entry.visual === "atom-emblem" && <AtomEmblem orderStyle={orderStyle} />}
                       {entry.visual === "hierarchy-tree" && <HierarchyTree orderStyle={orderStyle} />}
+                      {activeSection.index === "03" && index === 0 && <ExosuitHudGraphic orderStyle={orderStyle} />}
+
 
                       <p
                         className="symbol-glitch"
