@@ -20,6 +20,176 @@ type Section = {
   command: string;
 };
 
+function TeleportHudGraphic({
+  variant,
+  orderStyle,
+}: {
+  variant: "station" | "architecture";
+  orderStyle?: React.CSSProperties;
+}) {
+  return (
+    <div
+      className="reveal"
+      style={{
+        ...orderStyle,
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "14px",
+        marginBottom: "14px",
+        border: "1px solid rgba(158, 240, 168, 0.2)",
+        backgroundColor: "rgba(9, 22, 13, 0.65)",
+      }}
+    >
+      <div className="symbol-glitch atom-visual-glitch hud-svg-wrap" style={orderStyle}>
+        {variant === "station" ? (
+          <svg
+            width="360"
+            height="175"
+            viewBox="0 0 360 175"
+            fill="none"
+            style={{ filter: "drop-shadow(0 0 6px rgba(158, 240, 168, 0.2))", display: "block" }}
+          >
+            <defs>
+              <linearGradient id="portalBeamGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stopColor="#9ef0a8" stopOpacity="0.35" />
+                <stop offset="60%" stopColor="#9ef0a8" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#9ef0a8" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+
+            <rect x="6" y="6" width="348" height="163" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+            <text x="14" y="19" fill="#9ef0a8" fontSize="8" fontFamily="monospace" opacity="0.8">
+              ZENTRANSRIS MK-II // УСТАНОВКА И РАЗЛОМ
+            </text>
+
+            <rect x="138" y="28" width="84" height="106" fill="url(#portalBeamGrad)">
+              <animate attributeName="opacity" values="0.35;0.85;0.35" dur="2.6s" repeatCount="indefinite" />
+            </rect>
+
+            <g stroke="#9ef0a8" strokeWidth="1.2">
+              <rect x="92" y="26" width="18" height="114" fill="rgba(158, 240, 168, 0.05)" />
+              <polyline points="92,38 110,56 92,74 110,92 92,110 110,128" strokeOpacity="0.55" />
+              <rect x="88" y="136" width="26" height="8" fill="rgba(158, 240, 168, 0.16)" />
+
+              <rect x="250" y="26" width="18" height="114" fill="rgba(158, 240, 168, 0.05)" />
+              <polyline points="268,38 250,56 268,74 250,92 268,110 250,128" strokeOpacity="0.55" />
+              <rect x="246" y="136" width="26" height="8" fill="rgba(158, 240, 168, 0.16)" />
+
+              <polyline points="134,132 128,84 122,76 128,68 134,84 139,132" fill="rgba(158, 240, 168, 0.12)" />
+              <polyline points="226,132 232,84 238,76 232,68 226,84 221,132" fill="rgba(158, 240, 168, 0.12)" />
+
+              <path d="M 114,138 L 126,126 L 234,126 L 246,138 L 242,148 L 118,148 Z" fill="rgba(158, 240, 168, 0.1)" />
+              <ellipse cx="180" cy="135" rx="46" ry="9" fill="#09160d" />
+              <ellipse cx="180" cy="135" rx="28" ry="5" strokeDasharray="3 2" />
+            </g>
+
+            <g fill="#9ef0a8">
+              <circle cx="144" cy="135" r="2.6">
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" begin="0s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="180" cy="131" r="2.6">
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" begin="0.4s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="216" cy="135" r="2.6">
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" begin="0.8s" repeatCount="indefinite" />
+              </circle>
+            </g>
+
+            <ellipse cx="180" cy="92" rx="16" ry="26" stroke="#e6ffe9" strokeWidth="1.4" fill="rgba(158, 240, 168, 0.14)">
+              <animate attributeName="rx" values="13;19;13" dur="2.6s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.4;0.95;0.4" dur="2.6s" repeatCount="indefinite" />
+            </ellipse>
+
+            <g fontFamily="monospace" fontSize="7.5" fill="#9ef0a8">
+              <line x1="144" y1="135" x2="54" y2="156" stroke="#9ef0a8" strokeOpacity="0.5" />
+              <text x="14" y="162">ПЕРЕДАТЧИКИ (×3)</text>
+
+              <line x1="180" y1="140" x2="262" y2="156" stroke="#9ef0a8" strokeOpacity="0.5" />
+              <text x="265" y="162">РАСПРЕДЕЛИТЕЛЬ</text>
+            </g>
+          </svg>
+        ) : (
+          <svg
+            width="360"
+            height="145"
+            viewBox="0 0 360 145"
+            fill="none"
+            style={{ filter: "drop-shadow(0 0 6px rgba(158, 240, 168, 0.2))", display: "block" }}
+          >
+            <rect x="6" y="6" width="348" height="133" stroke="#9ef0a8" strokeOpacity="0.25" strokeDasharray="3 3" />
+            <text x="14" y="19" fill="#9ef0a8" fontSize="8" fontFamily="monospace" opacity="0.8">
+              ARCHITECTURE // КОНТУР УПРАВЛЕНИЯ И БАЛАНСИРОВКИ
+            </text>
+
+            <g stroke="#9ef0a8" strokeWidth="1.2">
+              <rect x="26" y="38" width="44" height="30" rx="2" fill="rgba(158, 240, 168, 0.1)" />
+              <rect x="30" y="42" width="36" height="20" fill="#09160d" />
+              <line x1="34" y1="48" x2="56" y2="48" strokeOpacity="0.7" />
+              <line x1="34" y1="53" x2="62" y2="53" strokeOpacity="0.5" />
+              <line x1="34" y1="58" x2="50" y2="58" strokeOpacity="0.5" />
+              <polygon points="24,72 72,72 76,81 20,81" fill="rgba(158, 240, 168, 0.14)" />
+              <polygon points="22,85 74,85 78,94 18,94" fill="rgba(158, 240, 168, 0.14)" />
+
+              <rect x="158" y="34" width="44" height="31" fill="rgba(158, 240, 168, 0.08)" />
+              <rect x="158" y="67" width="44" height="31" fill="rgba(158, 240, 168, 0.08)" />
+              <line x1="164" y1="42" x2="178" y2="42" />
+              <line x1="164" y1="48" x2="178" y2="48" />
+              <line x1="164" y1="54" x2="178" y2="54" />
+              <line x1="164" y1="75" x2="178" y2="75" />
+              <line x1="164" y1="81" x2="178" y2="81" />
+              <line x1="164" y1="87" x2="178" y2="87" />
+
+              <rect x="282" y="38" width="6" height="56" fill="rgba(158, 240, 168, 0.08)" />
+              <rect x="332" y="38" width="6" height="56" fill="rgba(158, 240, 168, 0.08)" />
+              <ellipse cx="310" cy="89" rx="22" ry="6" fill="rgba(158, 240, 168, 0.16)" />
+              <ellipse cx="310" cy="64" rx="8" ry="14" strokeDasharray="3 2">
+                <animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" repeatCount="indefinite" />
+              </ellipse>
+            </g>
+
+            <g fill="#9ef0a8">
+              <circle cx="192" cy="42" r="1.8">
+                <animate attributeName="opacity" values="0.2;1;0.2" dur="1.1s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="192" cy="54" r="1.8">
+                <animate attributeName="opacity" values="1;0.2;1" dur="1.1s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="192" cy="75" r="1.8">
+                <animate attributeName="opacity" values="0.2;1;0.2" dur="1.4s" repeatCount="indefinite" />
+              </circle>
+            </g>
+
+            <g stroke="#9ef0a8" strokeWidth="1.2" strokeDasharray="3 3">
+              <line x1="78" y1="66" x2="154" y2="66" />
+              <line x1="206" y1="66" x2="278" y2="66" />
+            </g>
+
+            <circle cx="78" cy="66" r="2.5" fill="#e6ffe9">
+              <animate attributeName="cx" values="78;154" dur="1.4s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="206" cy="66" r="2.5" fill="#e6ffe9">
+              <animate attributeName="cx" values="206;278" dur="1.4s" begin="0.5s" repeatCount="indefinite" />
+            </circle>
+
+            <g fontFamily="monospace" fontSize="7.5" textAnchor="middle" fill="#9ef0a8">
+              <text x="48" y="112" fill="#e6ffe9">ТЕРМИНАЛ ВВОДА</text>
+              <text x="48" y="122" fontSize="6.8" opacity="0.75">КООРДИНАТЫ А / Б</text>
+
+              <text x="180" y="112" fill="#e6ffe9">СЕРВЕРА ПОДДЕРЖКИ</text>
+              <text x="180" y="122" fontSize="6.8" opacity="0.75">БАЛАНС НАГРУЗКИ</text>
+
+              <text x="310" y="112" fill="#e6ffe9">СТАНЦИЯ МК-II</text>
+              <text x="310" y="122" fontSize="6.8" opacity="0.75">ГЕНЕРАЦИЯ МОСТА</text>
+            </g>
+          </svg>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
 function MitechHudGraphic({ orderStyle }: { orderStyle?: React.CSSProperties }) {
   const ecgPath =
     "M 198,57 L 208,57 L 212,51 L 216,61 L 220,39 L 224,73 L 228,53 L 233,57 L 254,57 L 258,48 L 262,64 L 267,34 L 272,78 L 277,51 L 283,57 L 304,57 L 308,52 L 312,60 L 316,42 L 320,70 L 324,54 L 329,57 L 342,57";
@@ -1371,7 +1541,8 @@ export default function App() {
                       {activeSection.index === "03" && index === 0 && <ExosuitHudGraphic orderStyle={orderStyle} />}
                       {activeSection.index === "04" && <WeaponHudGraphic weaponIndex={index} orderStyle={orderStyle} />}
                       {activeSection.index === "05" && index === 0 && <MitechHudGraphic orderStyle={orderStyle} />}
-
+                      {activeSection.index === "06" && index === 1 && <TeleportHudGraphic variant="station" orderStyle={orderStyle} />}
+                      {activeSection.index === "06" && index === 3 && <TeleportHudGraphic variant="architecture" orderStyle={orderStyle} />}
 
 
                       <p
