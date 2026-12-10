@@ -1117,6 +1117,71 @@ export default function App() {
 
   return (
     <main className="terminal-shell">
+
+      <style>{`
+        @media screen and (max-width: 768px) {
+          .terminal-shell {
+            padding: 0 !important;
+            display: block !important;
+          }
+          .terminal {
+            width: 100% !important;
+            max-width: 100% !important;
+            border-left: 0 !important;
+            border-right: 0 !important;
+          }
+          .terminal-body {
+            display: flex !important;
+            flex-direction: column !important;
+            min-height: auto !important;
+          }
+          .section-nav {
+            width: 100% !important;
+            padding: 12px !important;
+            border-right: 0 !important;
+            border-bottom: 1px solid rgba(88, 255, 101, 0.28) !important;
+          }
+          .section-nav [role="tablist"] {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 6px !important;
+          }
+          .nav-label, .nav-readout {
+            display: none !important;
+          }
+          .nav-button {
+            padding: 8px 10px !important;
+            font-size: 11px !important;
+          }
+          .content-panel {
+            width: 100% !important;
+            padding: 20px 14px 32px !important;
+          }
+          .content-panel h1 {
+            font-size: 24px !important;
+            line-height: 1.15 !important;
+          }
+          .atom-emblem-box {
+            flex-direction: column !important;
+            text-align: center !important;
+          }
+          .specs-scroll {
+            max-height: none !important;
+            overflow-y: visible !important;
+            padding-right: 0 !important;
+          }
+          .hud-svg-wrap {
+            width: 100% !important;
+            max-width: 340px !important;
+          }
+          .hud-svg-wrap svg {
+            width: 100% !important;
+            height: auto !important;
+          }
+        }
+      `}</style>
+
+      
       <div className="ambient-grid" aria-hidden="true" />
 
       <section className="terminal" aria-label="Interactive system index">
