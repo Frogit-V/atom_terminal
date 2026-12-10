@@ -1,6 +1,117 @@
 @import "tailwindcss";
 
 
+/* Масштабирование всех SVG-схем на любом экране */
+.hud-svg-wrap {
+  width: 100%;
+  max-width: 380px;
+}
+
+.hud-svg-wrap svg {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+/* Глобальный адаптив под смартфоны и планшеты (до 768px) */
+@media (max-width: 768px) {
+  .terminal-shell {
+    padding: 8px !important;
+    align-items: flex-start !important;
+  }
+
+  .terminal {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+  }
+
+  .terminal-header,
+  .terminal-footer {
+    padding: 10px 12px !important;
+    font-size: 11px !important;
+    gap: 8px !important;
+  }
+
+  .terminal-body {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* Компактное меню навигации сверху в 2 колонки */
+  .section-nav {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 12px !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(158, 240, 168, 0.2) !important;
+  }
+
+  .section-nav [role="tablist"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .nav-button {
+    width: 100% !important;
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+  }
+
+  .nav-readout {
+    display: none !important;
+  }
+
+  /* Основная панель контента */
+  .content-panel {
+    width: 100% !important;
+    padding: 16px 12px !important;
+  }
+
+  .content-panel h1 {
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+  }
+
+  .content-panel .intro {
+    font-size: 13px !important;
+  }
+
+  /* Карточки и эмблема */
+  .atom-emblem-box {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 12px !important;
+  }
+
+  .specs-scroll {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-right: 0 !important;
+  }
+
+  .spec-card {
+    padding: 12px 14px !important;
+  }
+
+  .command-line {
+    font-size: 11px !important;
+    margin-top: 18px !important;
+    word-break: break-all !important;
+  }
+}
+
+/* Дополнительная подстройка под сверхмаленькие экраны (320px - 375px) */
+@media (max-width: 375px) {
+  .section-nav [role="tablist"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .content-panel h1 {
+    font-size: 18px !important;
+  }
+}
 
 
 
@@ -602,40 +713,3 @@
   background: #9ef0a8;
   box-shadow: 0 0 8px rgba(158, 240, 168, 0.6);
 }
-
-
-
-.hud-svg-wrap {
-  width: 100%;
-  max-width: 380px;
-}
-
-.hud-svg-wrap svg {
-  width: 100% !important;
-  height: auto !important;
-  display: block;
-}
-
-@media (max-width: 720px) {
-  .section-nav [role="tablist"] {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-  }
-
-  .atom-emblem-box {
-    flex-direction: column;
-    text-align: center;
-    gap: 12px !important;
-  }
-
-  .specs-scroll {
-    max-height: none !important;
-    overflow-y: visible !important;
-    padding-right: 0 !important;
-  }
-
-  .spec-card {
-    padding: 12px 14px !important;
-  }
-}
-
