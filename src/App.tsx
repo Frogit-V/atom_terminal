@@ -1351,11 +1351,9 @@ export default function App() {
           .spec-card,
           .spec-card .reveal,
           .spec-card .symbol-glitch {
-            opacity: 1 !important;
-            animation: none !important;
-            transform: none !important;
-            filter: none !important;
-            clip-path: none !important;
+            animation-delay: 90ms !important;
+            animation-duration: 380ms !important;
+            animation-fill-mode: forwards !important;
           }
         }
       `}</style>
